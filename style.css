@@ -1,0 +1,167 @@
+*{  
+    padding: 0;  
+    margin: 0;  
+    border: 0;  
+    text-decoration: none;  
+}  
+     
+:focus,:active{outline: none;}  
+a:focus,a:active{outline: none;}  
+     
+nav,footer,header,aside{display: block;}  
+     
+:root{  
+    --boss: rgb(160, 160, 160);  
+    --colors: rgb(210, 198, 198);  
+}   
+     
+input,button,textarea{font-family:inherit;}  
+     
+input::-ms-clear{display: none;}  
+button{cursor: pointer;}  
+button::-moz-focus-inner {padding:0;border:0;}  
+a, a:visited{text-decoration: none;}  
+a:hover{text-decoration: none;}  
+ul li{list-style: none;}  
+img{vertical-align: top;}  
+     
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight: 400;}  
+     
+html{  
+    scroll-behavior: smooth;  
+}
+
+
+
+
+
+
+
+.box{  
+    width: 200px;  
+    height: 200px;  
+    background-color: rgba(62, 62, 62, 0.51);  
+    margin: 200px auto;
+    transition: 2.3s;
+    animation: myAnim 3s linear forwards infinite alternate; /* назва анімації, тривалість, тип анімації, напрямок анімації */
+}
+
+@keyframes myAnim {
+    0%{
+        background-color: rgba(62, 62, 62, 0.51); /* початкок анімації */
+    }
+    100%{
+        background-color: rgba(0, 114, 146, 0.51); /* кінець анімації */
+        transform: rotate(30deg);
+    }
+}
+
+.box:hover{  
+    transform: rotate(10deg); /* повертати */
+    transform: scale(1); /* збільшити */
+    transform: translateX(100px); /* пересунути по осі X */
+    transform: skew(70deg); /* нахилити */
+    transform: rotate(610deg) scale(1) translateX(100px) skew(70deg); /* всі разом */
+}
+
+
+
+
+body{
+            background: #f5f5f5;
+        }
+
+        .clock {
+            position: relative;
+            height: 500px;
+            width: 500px;
+            border: 6px solid black;
+            border-radius: 50%;
+            margin: 100px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        .clock__text-1,
+        .clock__text-2,
+        .clock__text-3,
+        .clock__text-4{
+            position: absolute;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .clock__text-1 {
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .clock__text-2 {
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .clock__text-3 {
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .clock__text-4 {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .arrow{
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: bottom center;
+            border-radius: 10px;
+        }
+
+        .minute{
+            width: 8px;
+            height: 180px;
+            background: black;
+            animation: minuteRotate 60s linear infinite;
+        }
+
+        .hour{
+            width: 12px;
+            height: 130px;
+            background: gray;
+            animation: hourRotate 720s linear infinite;
+        }
+
+        .center {
+            width: 20px;
+            height: 20px;
+            background-color: black;
+            border-radius: 50%;
+            z-index: 10;
+            position: absolute;
+        }
+
+        @keyframes minuteRotate {
+            from{
+                transform: translateX(-50%) rotate(0deg);
+            }
+            to{
+                transform: translateX(-50%) rotate(360deg);
+            }
+        }
+
+        @keyframes hourRotate {
+            from{
+                transform: translateX(-50%) rotate(0deg);
+            }
+            to{
+                transform: translateX(-50%) rotate(360deg);
+            }
+        }
