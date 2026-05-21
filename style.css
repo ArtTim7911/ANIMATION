@@ -68,100 +68,320 @@ html{
 
 
 body{
-            background: #f5f5f5;
-        }
+    margin: 0;
+    overflow: hidden;
+    background: #87ceeb;
+}
 
-        .clock {
-            position: relative;
-            height: 500px;
-            width: 500px;
-            border: 6px solid black;
-            border-radius: 50%;
-            margin: 100px auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: white;
-        }
+/* контейнер */
+.container{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
 
-        .clock__text-1,
-        .clock__text-2,
-        .clock__text-3,
-        .clock__text-4{
-            position: absolute;
-            font-size: 35px;
-            font-weight: bold;
-        }
+/* море */
+.sea{
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+}
 
-        .clock__text-1 {
-            right: 30px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
+/* небо */
+.sky{
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 50%;
+}
 
-        .clock__text-2 {
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
+/* хмара */
+.cloud{
+    position: absolute;
+    top: 50px;
+    left: -300px;
+    width: 300px;
 
-        .clock__text-3 {
-            left: 30px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
+    animation: cloudMove 20s linear infinite;
+}
 
-        .clock__text-4 {
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
+@keyframes cloudMove{
+    from{
+        left: -300px;
+    }
 
-        .arrow{
-            position: absolute;
-            left: 50%;
-            bottom: 50%;
-            transform-origin: bottom center;
-            border-radius: 10px;
-        }
+    to{
+        left: 110%;
+    }
+}
 
-        .minute{
-            width: 8px;
-            height: 180px;
-            background: black;
-            animation: minuteRotate 60s linear infinite;
-        }
+/* ПТАХ */
+.bird{
+    position: absolute;
+    top: 120px;
+    left: -100px;
+    width: 100px;
 
-        .hour{
-            width: 12px;
-            height: 130px;
-            background: gray;
-            animation: hourRotate 720s linear infinite;
-        }
+    animation: birdFly 8s linear infinite;
+}
 
-        .center {
-            width: 20px;
-            height: 20px;
-            background-color: black;
-            border-radius: 50%;
-            z-index: 10;
-            position: absolute;
-        }
+@keyframes birdFly{
+    0%{
+        left: -100px;
+        top: 120px;
+    }
 
-        @keyframes minuteRotate {
-            from{
-                transform: translateX(-50%) rotate(0deg);
-            }
-            to{
-                transform: translateX(-50%) rotate(360deg);
-            }
-        }
+    25%{
+        top: 80px;
+    }
 
-        @keyframes hourRotate {
-            from{
-                transform: translateX(-50%) rotate(0deg);
-            }
-            to{
-                transform: translateX(-50%) rotate(360deg);
-            }
-        }
+    50%{
+        top: 140px;
+    }
+
+    75%{
+        top: 100px;
+    }
+
+    100%{
+        left: 110%;
+        top: 120px;
+    }
+}
+
+/* РИБА */
+.fish{
+    position: absolute;
+    width: 120px;
+    bottom: 120px;
+    left: -200px;
+
+    animation: fishSwim 15s linear infinite;
+}
+
+@keyframes fishSwim{
+    from{
+        left: -200px;
+    }
+
+    to{
+        left: 110%;
+    }
+}
+
+/* АКУЛА */
+.shark{
+    position: absolute;
+    width: 250px;
+    bottom: 180px;
+    right: -300px;
+
+    animation: sharkSwim 18s linear infinite;
+}
+
+@keyframes sharkSwim{
+    from{
+        right: -300px;
+    }
+
+    to{
+        right: 110%;
+    }
+}
+
+/* ЧОВЕН */
+.boat{
+    position: absolute;
+    width: 450px;
+
+    bottom: 350px;
+    left: 35%;
+
+    z-index: 5;
+
+    animation: boatFloat 4s ease-in-out infinite;
+}
+
+@keyframes boatFloat{
+    0%{
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    25%{
+        transform: translateY(-10px) rotate(1deg);
+    }
+
+    50%{
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    75%{
+        transform: translateY(10px) rotate(-1deg);
+    }
+
+    100%{
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+.wave-1{
+    position: absolute;
+    bottom: 0;
+    top: 480px;
+    width: 110%;
+    height: 50px;
+
+    animation: wave1 3s ease-in-out infinite alternate;
+}
+
+.wave-2{
+    height: 50px;
+    top: 480px;
+    position: absolute;
+    bottom: -30px;
+    left: -50px;
+    width: 110%;
+    opacity: 0.7;
+
+    animation: wave2 4s ease-in-out infinite alternate;
+}
+
+@keyframes wave1{
+    from{
+        transform: translateX(0px);
+    }
+
+    to{
+        transform: translateX(-30px);
+    }
+}
+
+@keyframes wave2{
+    from{
+        transform: translateX(0px);
+    }
+
+    to{
+        transform: translateX(30px);
+    }
+}
+
+
+.shell{
+    position: absolute;
+    bottom: 20px;
+    left: 100px;
+    width: 100px;
+}
+
+.clock{
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 300px;
+    height: 300px;
+
+    border: 6px solid black;
+    border-radius: 50%;
+
+    background: white;
+
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.clock__text-1{
+    position: absolute;
+    font-size: 32px;
+    font-weight: bold;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.clock__text-2{
+    position: absolute;
+    font-size: 32px;
+    font-weight: bold;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.clock__text-3{
+    position: absolute;
+    font-size: 32px;
+    font-weight: bold;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.clock__text-4{
+    position: absolute;
+    font-size: 32px;
+    font-weight: bold;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.arrow{
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: bottom center;
+}
+
+.minute{
+    width: 6px;
+    height: 110px;
+    background: black;
+
+    animation: minuteRotate 60s linear infinite;
+}
+
+.hour{
+    width: 10px;
+    height: 80px;
+    background: gray;
+
+    animation: hourRotate 720s linear infinite;
+}
+
+@keyframes minuteRotate{
+    from{
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    to{
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+@keyframes hourRotate{
+    from{
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    to{
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+.center{
+    width: 15px;
+    height: 15px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+}
